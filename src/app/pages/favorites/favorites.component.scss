@@ -1,43 +1,305 @@
-.mat-card-title {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+:host {
+  display: block;
+  padding: 24px;
+  max-width: 900px;
+  margin: 0 auto;
 }
 
 .fav-header {
-  margin-bottom: 16px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 20px;
+  padding: 36px;
+  margin-bottom: 32px;
+  box-shadow: 0 10px 40px rgba(102, 126, 234, 0.2);
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.fav-header::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -30%;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.fav-header .mat-card-title {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.fav-header .mat-card-title mat-icon {
+  font-size: 32px;
+  width: 32px;
+  height: 32px;
+}
+
+.fav-header .mat-card-content {
+  font-size: 18px;
+  line-height: 1.7;
+  opacity: 0.95;
+  margin-bottom: 28px;
+  position: relative;
+  z-index: 1;
 }
 
 .actions {
   display: flex;
-  gap: 8px;
-  padding: 8px 16px 0;
+  gap: 16px;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 1;
+}
+
+.actions button {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: white;
+  padding: 14px 24px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.actions button:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.actions button:active {
+  transform: translateY(0);
 }
 
 .empty {
+  text-align: center;
+  padding: 80px 40px;
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  border-radius: 24px;
+  margin: 32px 0;
+  color: #64748b;
+  font-size: 18px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+  border: 1px solid #e2e8f0;
+}
+
+.empty mat-icon {
+  font-size: 64px;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 20px;
+  opacity: 0.5;
+  color: #94a3b8;
+}
+
+.quotes-container {
+  display: grid;
+  gap: 24px;
+}
+
+.quote-card {
+  background: white;
+  border-radius: 20px;
+  padding: 32px;
+  box-shadow: 0 6px 30px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e2e8f0;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.quote-card::before {
+  content: '"';
+  position: absolute;
+  top: -30px;
+  left: 24px;
+  font-size: 140px;
+  color: #f1f5f9;
+  font-family: Georgia, serif;
+  opacity: 0.7;
+  line-height: 1;
+}
+
+.quote-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+  border-color: #cbd5e1;
+}
+
+.quote-content {
+  position: relative;
+  z-index: 1;
+}
+
+.quote-text {
+  font-size: 20px;
+  line-height: 1.7;
+  color: #1e293b;
+  margin-bottom: 24px;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+.quote-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.quote-author {
+  font-size: 18px;
+  color: #64748b;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+.quote-category {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 8px 20px;
+  border-radius: 24px;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.quote-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+.quote-actions button {
+  background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+  border: 1px solid #fecaca;
+  color: #dc2626;
+  padding: 10px 20px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 14px;
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #607d8b;
-  padding: 12px 16px 16px;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(220, 38, 38, 0.1);
 }
 
-mat-list-item {
-  .quote {
-    display: flex;
+.quote-actions button:hover {
+  background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.2);
+}
+
+.quote-actions button:active {
+  transform: scale(0.98);
+}
+
+@media (max-width: 768px) {
+  :host {
+    padding: 16px;
+  }
+  
+  .fav-header {
+    padding: 28px;
+    margin-bottom: 24px;
+    border-radius: 16px;
+  }
+  
+  .fav-header .mat-card-title {
+    font-size: 28px;
+    gap: 12px;
+  }
+  
+  .fav-header .mat-card-title mat-icon {
+    font-size: 28px;
+    width: 28px;
+    height: 28px;
+  }
+  
+  .fav-header .mat-card-content {
+    font-size: 16px;
+    margin-bottom: 20px;
+  }
+  
+  .actions {
+    justify-content: center;
+    gap: 12px;
+  }
+  
+  .actions button {
+    padding: 12px 20px;
+    font-size: 14px;
+  }
+  
+  .empty {
+    padding: 60px 24px;
+    font-size: 16px;
+    border-radius: 16px;
+  }
+  
+  .empty mat-icon {
+    font-size: 48px;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 16px;
+  }
+  
+  .quote-card {
+    padding: 24px;
+    border-radius: 16px;
+  }
+  
+  .quote-card::before {
+    font-size: 100px;
+    top: -20px;
+    left: 16px;
+  }
+  
+  .quote-text {
+    font-size: 18px;
+    margin-bottom: 20px;
+  }
+  
+  .quote-meta {
     flex-direction: column;
-    gap: 2px;
+    align-items: flex-start;
+    gap: 16px;
+    margin-top: 20px;
+    padding-top: 16px;
   }
-  .text {
-    font-weight: 500;
+  
+  .quote-author {
+    font-size: 16px;
   }
-  .meta {
+  
+  .quote-category {
+    padding: 6px 16px;
     font-size: 12px;
-    color: #607d8b;
   }
-  .cat {
-    background: #e3f2fd;
-    padding: 2px 6px;
-    border-radius: 8px;
+  
+  .quote-actions {
+    justify-content: center;
   }
 }
