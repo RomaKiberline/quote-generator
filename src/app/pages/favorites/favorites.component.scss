@@ -14,6 +14,54 @@
   color: white;
   position: relative;
   overflow: hidden;
+  animation: slideInDown 0.8s ease-out;
+}
+
+.fav-header::before {
+  content: '❤️';
+  position: absolute;
+  top: 15%;
+  left: 8%;
+  font-size: 50px;
+  opacity: 0.15;
+  animation: floatHeart1 10s ease-in-out infinite;
+  z-index: 1;
+}
+
+.fav-header::after {
+  content: '💖';
+  position: absolute;
+  bottom: 15%;
+  right: 8%;
+  font-size: 45px;
+  opacity: 0.15;
+  animation: floatHeart2 10s ease-in-out infinite reverse;
+  z-index: 1;
+}
+
+@keyframes floatHeart1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(25px, -18px) scale(1.1); }
+  50% { transform: translate(-12px, -28px) scale(0.9); }
+  75% { transform: translate(20px, -12px) scale(1.05); }
+}
+
+@keyframes floatHeart2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(-25px, 18px) scale(0.9); }
+  50% { transform: translate(12px, 28px) scale(1.1); }
+  75% { transform: translate(-20px, 12px) scale(0.95); }
+}
+
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .fav-header::before {
@@ -36,6 +84,19 @@
   margin-bottom: 20px;
   position: relative;
   z-index: 1;
+  animation: fadeInScale 0.6s ease-out 0.2s;
+  animation-fill-mode: both;
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 .fav-header .mat-card-title mat-icon {
@@ -51,6 +112,17 @@
   margin-bottom: 28px;
   position: relative;
   z-index: 1;
+  animation: fadeIn 0.8s ease-out 0.4s;
+  animation-fill-mode: both;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.95;
+  }
 }
 
 .actions {
@@ -59,6 +131,19 @@
   flex-wrap: wrap;
   position: relative;
   z-index: 1;
+  animation: slideInUp 0.6s ease-out 0.6s;
+  animation-fill-mode: both;
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .actions button {
@@ -97,6 +182,26 @@
   font-size: 18px;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
   border: 1px solid #e2e8f0;
+  animation: bounceIn 0.8s ease-out 0.8s;
+  animation-fill-mode: both;
+}
+
+@keyframes bounceIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  70% {
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 .empty mat-icon {
@@ -122,6 +227,26 @@
   transition: all 0.3s ease;
   position: relative;
   overflow: hidden;
+  animation: fadeInUp 0.6s ease-out;
+  animation-fill-mode: both;
+}
+
+.quote-card:nth-child(1) { animation-delay: 1s; }
+.quote-card:nth-child(2) { animation-delay: 1.2s; }
+.quote-card:nth-child(3) { animation-delay: 1.4s; }
+.quote-card:nth-child(4) { animation-delay: 1.6s; }
+.quote-card:nth-child(5) { animation-delay: 1.8s; }
+.quote-card:nth-child(n+6) { animation-delay: 2s; }
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .quote-card::before {

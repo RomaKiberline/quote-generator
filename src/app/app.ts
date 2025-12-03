@@ -29,4 +29,9 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 })
 export class App {
   private snackBar = inject(MatSnackBar);
+  isMenuOpen = false;
+
+  toggleMenu() {
+    this.isMenuOpen = !this.isMenuOpen;
+  }
 }

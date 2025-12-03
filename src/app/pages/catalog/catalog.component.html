@@ -1,0 +1,57 @@
+<div class="catalog-container">
+  <div class="catalog-header">
+    <h1>📚 Каталог цитат</h1>
+    <div class="search-container">
+      <input 
+        type="text" 
+        placeholder="🔍 Пошук цитат..." 
+        class="search-input"
+        (input)="onSearchChange($event)"
+        [value]="searchTerm"
+      />
+    </div>
+    <div class="sort-container">
+      <div class="sort-group">
+        <label>Сортування:</label>
+        <select class="sort-select" (change)="onSortChange($event)">
+          <option value="name-asc">📝 А → Я</option>
+          <option value="name-desc">📝 Я → А</option>
+          <option value="count-desc">📈 За спаданням</option>
+          <option value="count-asc">📉 За зростанням</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="categories-grid">
+    <div class="category-item" *ngFor="let category of categories">
+      <div class="category-card" (click)="toggleCategory(category.name)">
+        <div class="folder-icon">📁</div>
+        <div class="category-info">
+          <h3>{{ category.name }}</h3>
+          <p class="quote-count">{{ category.count }} {{ category.count === 1 ? 'цитата' : category.count < 5 ? 'цитати' : 'цитат' }}</p>
+        </div>
+      </div>
+
+      <div class="quotes-list" 
+     *ngIf="expandedCategories.has(category.name)" 
+     [class]="getAnimationClass(category.name)">
+        <div class="quote-item" *ngFor="let quote of category.quotes">
+          <div class="quote-text">"{{ quote.text }}"</div>
+          <div class="quote-author">— {{ quote.author }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="catalog-stats">
+    <div class="stat-item">
+      <span class="stat-number">{{ totalQuotes }}</span>
+      <span class="stat-label">Цитат у базі</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number">{{ categories.length }}</span>
+      <span class="stat-label">Категорій</span>
+    </div>
+  </div>
+</div>

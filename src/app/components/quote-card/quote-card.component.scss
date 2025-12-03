@@ -6,6 +6,24 @@
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   border-radius: 16px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  animation: slideInUp 0.6s ease-out;
+  transition: all 0.3s ease;
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.quote-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
 }
 
 .quote-text {
@@ -15,6 +33,19 @@
   color: #ffffff;
   font-style: italic;
   font-weight: 300;
+  animation: fadeInText 0.8s ease-out 0.3s;
+  animation-fill-mode: both;
+}
+
+@keyframes fadeInText {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }
 
 .quote-author {
@@ -22,6 +53,19 @@
   font-weight: 500;
   color: #f0f0f0;
   margin-bottom: 1rem;
+  animation: fadeInAuthor 0.8s ease-out 0.5s;
+  animation-fill-mode: both;
+}
+
+@keyframes fadeInAuthor {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }
 
 .quote-category {
@@ -32,6 +76,26 @@
   font-size: 0.9rem;
   color: #ffffff;
   backdrop-filter: blur(10px);
+  animation: bounceIn 0.6s ease-out 0.7s;
+  animation-fill-mode: both;
+}
+
+@keyframes bounceIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  70% {
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 mat-card-actions {
@@ -44,8 +108,28 @@ mat-card-actions {
 mat-card-actions button {
   background-color: rgba(255, 255, 255, 0.2);
   color: white;
+  animation: fadeInButton 0.5s ease-out 0.9s;
+  animation-fill-mode: both;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes fadeInButton {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 mat-card-actions button:hover {
   background-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+mat-card-actions button:active {
+  transform: translateY(0) scale(0.98);
 }

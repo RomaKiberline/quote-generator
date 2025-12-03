@@ -3,6 +3,55 @@
   margin: 0 auto;
   padding: 2rem;
   text-align: center;
+  animation: fadeInUp 0.8s ease-out;
+  position: relative;
+}
+
+.container::before {
+  content: '"';
+  position: absolute;
+  top: 10%;
+  left: 5%;
+  font-size: 120px;
+  color: rgba(102, 126, 234, 0.05);
+  animation: floatQuote1 8s ease-in-out infinite;
+  z-index: -1;
+}
+
+.container::after {
+  content: '"';
+  position: absolute;
+  bottom: 10%;
+  right: 5%;
+  font-size: 120px;
+  color: rgba(118, 75, 162, 0.05);
+  animation: floatQuote2 8s ease-in-out infinite reverse;
+  z-index: -1;
+}
+
+@keyframes floatQuote1 {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(20px, -15px) rotate(5deg); }
+  50% { transform: translate(-10px, -25px) rotate(-3deg); }
+  75% { transform: translate(15px, -10px) rotate(2deg); }
+}
+
+@keyframes floatQuote2 {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(-20px, 15px) rotate(-5deg); }
+  50% { transform: translate(10px, 25px) rotate(3deg); }
+  75% { transform: translate(-15px, 10px) rotate(-2deg); }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 h1 {
@@ -10,6 +59,23 @@ h1 {
   margin-bottom: 2rem;
   font-weight: 400;
   font-size: 2.5rem;
+  animation: slideInDown 0.6s ease-out 0.2s;
+  animation-fill-mode: both;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .quote-container {
@@ -17,6 +83,19 @@ h1 {
   display: flex;
   align-items: center;
   justify-content: center;
+  animation: fadeIn 1s ease-out 0.4s;
+  animation-fill-mode: both;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 .spinner-container {
@@ -24,6 +103,18 @@ h1 {
   justify-content: center;
   align-items: center;
   height: 300px;
+  animation: rotateIn 0.5s ease-out;
+}
+
+@keyframes rotateIn {
+  from {
+    opacity: 0;
+    transform: rotate(-180deg) scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0) scale(1);
+  }
 }
 
 @media (max-width: 600px) {

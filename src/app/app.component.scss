@@ -1,4 +1,3 @@
-/* Modern Navigation Design */
 :host {
   display: flex;
   flex-direction: column;
@@ -10,7 +9,6 @@
   flex: 1 1 auto;
 }
 
-/* Enhanced Toolbar */
 mat-toolbar {
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   box-shadow: 0 6px 30px rgba(102, 126, 234, 0.25);
@@ -69,7 +67,6 @@ mat-toolbar span {
   flex: 1;
 }
 
-/* Enhanced Sidenav */
 .sidenav {
   width: 300px;
   background: linear-gradient(180deg, #ffffff 0%, #f8fafc 50%, #f1f5f9 100%);
@@ -187,7 +184,143 @@ mat-toolbar span {
   transform: scale(1.1);
 }
 
-/* Enhanced Main Content */
+.mobile-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1000;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.mobile-menu.open {
+  pointer-events: all;
+  opacity: 1;
+}
+
+.menu-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.menu-content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 300px;
+  height: 100%;
+  background: #fafbfc;
+  transform: translateX(-100%);
+  transition: transform 0.3s ease;
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.2);
+  padding: 80px 20px 20px;
+}
+
+.menu-header {
+  padding: 30px 0 20px;
+  border-bottom: 1px solid #e2e8f0;
+  margin-bottom: 20px;
+  margin-top: -70px;
+}
+
+.menu-header h3 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 600;
+  font-style: italic;
+  background: linear-gradient(135deg, #4c51bf 0%, #6b46c1 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-align: center;
+  letter-spacing: 2px;
+  font-family: 'Georgia', 'Times New Roman', serif;
+  line-height: 1.4;
+}
+
+.mobile-menu.open .menu-content {
+  transform: translateX(0);
+}
+
+.menu-content a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  margin: 4px 0;
+  border-radius: 8px;
+  color: #374151;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+  height: 60px;
+}
+
+.menu-content a mat-icon {
+  font-size: 32px;
+  width: 32px;
+  height: 32px;
+  transition: all 0.2s ease;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+}
+
+.menu-content a span {
+  font-size: 16px;
+  font-weight: 600;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.9);
+  transition: all 0.2s ease;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  white-space: nowrap;
+  color: #1f2937;
+}
+
+.menu-content a:hover {
+  background: #f3f4f6;
+  color: #111827;
+  transform: none;
+}
+
+.menu-content a:hover mat-icon {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.8);
+}
+
+.menu-content a:hover span {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+  color: #111827;
+}
+
+.menu-content a.active {
+  background: #e5e7eb;
+  color: #111827;
+}
+
+.menu-content a.active mat-icon {
+  color: #111827;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.menu-content a.active span {
+  color: #111827;
+}
+
 .main-content {
   padding: 40px;
   height: calc(100vh - 64px);
@@ -250,7 +383,6 @@ mat-toolbar span {
   }
 }
 
-/* Info button in toolbar */
 mat-toolbar button[mat-icon-button]:not(.menu-button) {
   background: rgba(255, 255, 255, 0.12);
   border: 1px solid rgba(255, 255, 255, 0.25);
@@ -271,7 +403,6 @@ mat-toolbar button[mat-icon-button]:not(.menu-button):active {
   transform: scale(0.95);
 }
 
-/* Responsive Design */
 @media (max-width: 768px) {
   .sidenav {
     width: 280px;

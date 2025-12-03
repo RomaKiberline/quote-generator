@@ -6,6 +6,12 @@ export interface Quote {
   category: string;
 }
 
+export interface QuoteCategory {
+  name: string;
+  quotes: Quote[];
+  count: number;
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -64,7 +70,7 @@ export class QuoteService {
     {
       text: "Будь змінницею, яку ти хочеш бачити у світі.",
       author: "Магатма Ганді",
-      category: "Надхнення"
+      category: "Натхнення"
     },
     {
       text: "Обмеження живуть тільки в нашому розумі. Але якщо ми використаємо уяву, наші можливості стають нескінченними.",
@@ -330,6 +336,146 @@ export class QuoteService {
       text: "Україна - це ми!",
       author: "Не відомо",
       category: "Ідентичність"
+    },
+    {
+      text: "Найкращий друг - це той, хто приносить вам книгу, яку ви не читали.",
+      author: "Авраам Лінкольн",
+      category: "Дружба"
+    },
+    {
+      text: "Справжня дружба не залежить від часу чи відстані.",
+      author: "Не відомо",
+      category: "Дружба"
+    },
+    {
+      text: "Друг пізнається в біді.",
+      author: "Езоп",
+      category: "Дружба"
+    },
+    {
+      text: "Немає нічого кращого за друга, який допомагає в нужді.",
+      author: "Не відомо",
+      category: "Дружба"
+    },
+    {
+      text: "Любов - це коли щастя іншої людини важливіше за твоє власне.",
+      author: "Не відомо",
+      category: "Любов"
+    },
+    {
+      text: "Любити - це бачити чудо, невидиме для інших.",
+      author: "Антуан де Сент-Екзюпері",
+      category: "Любов"
+    },
+    {
+      text: "Справжня любов не має кінця.",
+      author: "Не відомо",
+      category: "Любов"
+    },
+    {
+      text: "Любов - це мистецтво, яке потрібно вивчати все життя.",
+      author: "Не відомо",
+      category: "Любов"
+    },
+    {
+      text: "Найбільше багатство - це здоров'я.",
+      author: "Не відомо",
+      category: "Здоров'я"
+    },
+    {
+      text: "Здоров'я не купиш за гроші.",
+      author: "Народна мудрість",
+      category: "Здоров'я"
+    },
+    {
+      text: "Займайся спортом - будеш здоровим.",
+      author: "Не відомо",
+      category: "Здоров'я"
+    },
+    {
+      text: "Хто рано встає, тому Бог дає.",
+      author: "Народна мудрість",
+      category: "Здоров'я"
+    },
+    {
+      text: "Сім'я - це найважливіше в житті.",
+      author: "Не відомо",
+      category: "Сім'я"
+    },
+    {
+      text: "Батьки - це перші вчителі.",
+      author: "Не відомо",
+      category: "Сім'я"
+    },
+    {
+      text: "Діти - це квіти життя.",
+      author: "Не відомо",
+      category: "Сім'я"
+    },
+    {
+      text: "Сім'я - це тил, де ти завжди в безпеці.",
+      author: "Не відомо",
+      category: "Сім'я"
+    },
+    {
+      text: "Гроші - це не головне в житті.",
+      author: "Не відомо",
+      category: "Гроші"
+    },
+    {
+      text: "Багатство - це не гроші, а те, що маєш в серці.",
+      author: "Не відомо",
+      category: "Гроші"
+    },
+    {
+      text: "Не роби з грошей ідола.",
+      author: "Не відомо",
+      category: "Гроші"
+    },
+    {
+      text: "Краще бути бідним, але щасливим.",
+      author: "Не відомо",
+      category: "Гроші"
+    },
+    {
+      text: "Мистецтво робить життя прекраснішим.",
+      author: "Не відомо",
+      category: "Мистецтво"
+    },
+    {
+      text: "Музика - це мова душі.",
+      author: "Не відомо",
+      category: "Мистецтво"
+    },
+    {
+      text: "Краса врятує світ.",
+      author: "Федір Достоєвський",
+      category: "Мистецтво"
+    },
+    {
+      text: "Поезія - це мова серця.",
+      author: "Не відомо",
+      category: "Мистецтво"
+    },
+    {
+      text: "Подорожі розширюють горизонт.",
+      author: "Не відомо",
+      category: "Подорожі"
+    },
+    {
+      text: "Світ великий, треба його бачити.",
+      author: "Не відомо",
+      category: "Подорожі"
+    },
+    {
+      text: "Подорож - це єдине, що ти купуєш, а стаєш багатшим.",
+      author: "Не відомо",
+      category: "Подорожі"
+    },
+    {
+      text: "Краще один раз побачити, ніж сто разів почути.",
+      author: "Народна мудрість",
+      category: "Подорожі"
     }
   ];
 
@@ -338,5 +484,31 @@ export class QuoteService {
   getRandomQuote(): Quote {
     const randomIndex = Math.floor(Math.random() * this.quotes.length);
     return this.quotes[randomIndex];
+  }
+
+  getQuotesByCategory(): QuoteCategory[] {
+    const categoryMap = new Map<string, Quote[]>();
+    
+    this.quotes.forEach(quote => {
+      if (!categoryMap.has(quote.category)) {
+        categoryMap.set(quote.category, []);
+      }
+      categoryMap.get(quote.category)!.push(quote);
+    });
+
+    const categories: QuoteCategory[] = [];
+    categoryMap.forEach((quotes, categoryName) => {
+      categories.push({
+        name: categoryName,
+        quotes: quotes,
+        count: quotes.length
+      });
+    });
+
+    return categories.sort((a, b) => a.name.localeCompare(b.name));
+  }
+
+  getAllQuotes(): Quote[] {
+    return this.quotes;
   }
 }
